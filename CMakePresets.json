@@ -1,0 +1,30 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "windows",
+      "generator": "Visual Studio 18 2026",
+      "binaryDir": "${sourceDir}/build/windows",
+      "installDir": "${sourceDir}/install/windows",
+      "toolchainFile": "$env{VCPKG_ROOT}\\scripts\\buildsystems\\vcpkg.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "YES",
+        "VCPKG_HOST_TRIPLET": "x64-windows",
+        "VCPKG_TARGET_TRIPLET": "x64-windows"
+      },
+      "environment": {}
+    }
+  ],
+  "buildPresets": [ 
+    {
+      "name": "windows",
+      "configurePreset": "windows"
+    }
+  ]
+}
